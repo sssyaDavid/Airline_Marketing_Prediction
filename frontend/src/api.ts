@@ -1,0 +1,20 @@
+import axios from 'axios'
+
+const api = axios.create({ baseURL: '/api', timeout: 30000 })
+
+export const health = () => api.get('/health')
+export const summary = () => api.get('/summary')
+export const sampleData = (limit = 20) => api.get('/sample-data', { params: { limit } })
+export const competitionSummary = () => api.get('/competition-analysis/summary')
+export const fareByCarriers = () => api.get('/competition-analysis/fare-by-carriers')
+export const hhiVsFare = (sample_size = 2000) => api.get('/competition-analysis/hhi-vs-fare', { params: { sample_size } })
+export const fareByHhiBucket = (bins = 5) => api.get('/competition-analysis/fare-by-hhi-bucket', { params: { bins } })
+export const trends = () => api.get('/competition-analysis/trends')
+export const topRoutes = (by: string = 'expensive', n = 10) => api.get('/competition-analysis/top-routes', { params: { by, n } })
+export const competitionLevelDist = () => api.get('/competition-analysis/competition-level-distribution')
+export const correlationMatrix = () => api.get('/competition-analysis/correlation-matrix')
+export const insights = () => api.get('/competition-analysis/insights')
+export const regressionResults = () => api.get('/regression-results')
+export const modelPerformance = () => api.get('/model-performance')
+export const featureImportance = () => api.get('/feature-importance')
+export const predict = (body: Record<string, unknown>) => api.post('/predict', body)
